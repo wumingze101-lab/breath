@@ -144,7 +144,12 @@ function advicePanel(){
  info(sectionIcon('chat','补充症状并生成问诊总结'),form)+
  (state.review?go('查看 AI 问诊总结','summary','primary full'):'');
 }
-const aiPanels={'综合分析':overviewPanel,'风险解读':riskPanel,'历史对比':historyPanel,'健康建议':advicePanel};
+const aiPanels={
+ '综合分析':()=>overviewPanel()+riskPanel()+historyPanel()+advicePanel(),
+ '风险解读':riskPanel,
+ '历史对比':historyPanel,
+ '健康建议':advicePanel
+};
 function ai(){
  const nav=aiViews.map(tab=>'<button type="button" class="chip '+(tab===state.aiView?'active':'')+'" data-action="aiView" data-arg="'+tab+'" aria-pressed="'+(tab===state.aiView)+'" aria-controls="ai-tab-panel">'+tab+'</button>').join('');
  return info('', '<div class="row"><div class="row start">'+sym('detect')+'<div><h3>吹气检测结果</h3><span class="ref-label">'+demoTime()+'</span></div></div>'+'<div class="ref-section-action">'+reportLink()+act('补充症状','showForm','link')+'</div></div>')+
