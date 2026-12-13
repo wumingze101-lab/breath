@@ -28,6 +28,90 @@
 .ref-profile{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;align-items:center}.ref-profile .symbol{width:34px;height:34px}.ref-lines{padding-left:15px;margin:3px 0 0;color:#4d6985;font-size:12.5px;line-height:1.55}.ref-section-action{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ref-summary-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}.ref-summary-actions button{padding-inline:3px!important}
 @media(max-width:370px){.ref-home-report{grid-template-columns:73px 50px 1fr}.ref-home-report .ref-dial{width:65px;height:65px}.ref-device img{height:93px}.ref-kpi{gap:2px}}
 .ref-home-report .ref-chart{height:43px}.ref-card .row>.ref-section-action{margin-top:0;justify-content:flex-end}
+
+html,.screen,textarea{scrollbar-width:none;scrollbar-gutter:auto}
+::-webkit-scrollbar{display:none;width:0;height:0}
+.phone{container-type:size}
+.phone[data-page=home] .screen{display:grid;grid-template-rows:1.65fr .7fr 1.55fr .95fr .75fr;gap:clamp(6px,1.3cqh,13px);padding-block:1.3cqh}
+[data-page=home] .ref-card{margin:0;display:flex;flex-direction:column;justify-content:space-evenly;padding-block:clamp(5px,1cqh,11px)}
+.ref-device .ref-device-body{margin:0;font-size:14px}
+.ref-device img{height:clamp(85px,15cqh,145px)}
+.ref-device .ref-pill{margin-top:8px;font-size:14px}
+.home-data .ref-value{display:block;font-size:22px}
+.quick-care .ref-grid{margin-top:5px}
+.quick-care button{display:flex;align-items:center;justify-content:center;gap:6px}
+.quick-care .icon{width:17px;height:17px}
+.ref-shortcuts .tile{align-content:center}
+.keys,.axis{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#486580}
+.keys{padding:6px 2px;font-weight:600}
+.keys span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-right:5px}
+.axis{font-size:10px;color:#648299}
+.ref-title small{margin-left:auto;font-weight:500;color:#54718b;font-size:11px}
+.ref-result-device img{height:44px;width:34px;object-fit:contain}
+.ref-result-device>span{margin-left:auto;font-size:11px}
+.organism{text-align:center;font-size:13px;background:linear-gradient(white,#f5f9ff);border-radius:10px;padding:6px 0}
+.organism svg{display:block;margin:6px auto;width:46px;height:46px;border-radius:50%;border:2px solid;padding:8px;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,white)}
+.organism .ref-grid{font-size:10px;color:#557089;margin-top:7px;gap:0}
+.organism .ref-grid b{display:block;color:#1f3855;font-size:14px}
+.organism .ref-ok,.follow,.sources{font-size:12px}
+.follow{margin-top:10px;color:#426893}
+.follow button,.ref-summary-actions .primary{border-radius:20px!important}
+.ref-lines li::marker{color:#18a497}
+.ref-lines li+li{margin-top:5px}
+.radar{display:grid;grid-template-columns:50% 1fr;gap:8px;align-items:center;font-size:11px;color:#516c89}
+.radar b{color:#108879}
+.radar .row{padding:3px}
+.ref-tabs{border-radius:14px 14px 0 0;overflow:hidden;margin-bottom:0}
+#ai-tab-panel{border-radius:0 0 15px 15px;background:white}
+#ai-tab-panel .ref-card{margin:0 3px;border:none;border-radius:0;box-shadow:none;border-top:1px solid #edf3fa;padding-block:14px}
+#ai-tab-panel .ref-title:before{content:"";width:3px;height:13px;border-radius:5px;background:#3388ee}
+#ai-tab-panel .ref-ai-risk .ref-dial{width:82px;height:82px}
+#ai-tab-panel .ref-mini,.plan .ref-mini{text-align:center;padding-inline:1px}
+#ai-tab-panel .ref-value{font-size:15px}
+[data-page=summary] .ref-card{margin-bottom:5px}
+[data-page=summary] .ref-title .icon{background:#357ee0;border-radius:5px;color:white;padding:3px;width:20px;height:20px}
+[data-page=summary] .ref-card:nth-child(odd) .ref-title .icon{background:#18aaa4}
+[data-page=summary] .ref-triple,.tags{margin-top:8px}
+.tags{display:flex;gap:6px}
+.positive{color:#cc4549;font-size:15px}
+.plan .ref-value{font-size:13px}
+.habits span{text-align:center;font-size:11px;color:#355271}
+.habits .icon{display:block;margin:2px auto 6px;color:#208fc6}
+.sources{text-align:center;padding:7px;color:#516b82}
+.sources a{color:#296abe}
+.phone:is([data-page=summary],[data-page=ai],[data-page=result]) .ref-header>div{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.phone:is([data-page=summary],[data-page=ai],[data-page=result]) .ref-header{align-items:center}
+@container (height < 735px){
+ [data-page=home] .ref-card{padding-block:5px}
+ .ref-home-report .ref-dial{width:59px;height:59px;padding:4px}
+ .ref-device img{height:92px}
+ .home-data .keys{padding-block:2px}
+ .ref-device .minor{display:none}
+ .ref-shortcuts .tile{padding-block:4px}
+ .ref-device .ref-pill{margin-top:4px}
+}
+@container (height < 650px){
+ .phone[data-page=home] .screen{gap:5px;padding-block:5px}
+ .quick-care>.row,.ref-assistant .minor,.ref-device .ref-device-body p{display:none}
+ .quick-care .ref-grid{margin:0}
+ .ref-device img{height:68px}
+ .ref-shortcuts .symbol{width:25px;height:25px}
+ .ref-home-report .ref-chart{height:30px}
+ [data-page=home] .ref-card button{min-height:29px;padding:5px}
+}
+@container (height < 555px){
+ .home-data .keys,.ref-shortcuts .symbol,.ref-device-body b{display:none}
+ .ref-device img{height:46px}
+}
+@container (width < 360px){
+ .ref-card .link,.ref-card .secondary,.ref-card .primary{padding-inline:5px;font-size:11px}
+ .ref-device .ref-device-body{font-size:12px}
+ .ref-assistant p{font-size:11px}
+ .ref-kpi{grid-template-columns:1fr auto}
+ .ref-kpi .icon{display:none}
+ .ref-shortcuts .tile{font-size:10px}
+ .radar .row{gap:1px}
+}
 </style></head><body>
 <div class="shell"><aside class="rail"><div class="brand"><img alt="" src="data:image/webp;base64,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"></div><h1>智呼</h1><p>吹气检测与家庭健康服务</p><h2>界面导航</h2><div class="jump" id="jump"></div><p class="note">交互原型 · 所有检测、咨询和订单均为演示</p></aside>
 <section class="phone" aria-label="智呼手机原型"><header class="top" id="header"></header><main class="screen" id="screen"></main><nav class="nav" id="nav" aria-label="主导航"></nav><div id="toast" class="toast" role="status"></div></section></div>
@@ -38,7 +122,7 @@ const titles={home:'首页',detect:'吹气检测',result:'在线检测结果',ai
 const tabs=[['home','首页','home'],['detect','检测','detect'],['ai','AI 问诊','ai'],['community','社群','group'],['profile','档案','profile']];
 const jump=['home','detect','result','ai','summary','doctors','pharmacy','community','profile','devices'];
 const groups=['全部','呼吸道康复','慢病管理','照护交流'];
-const doctors=[{name:'林医生',role:'呼吸内科 · 主治医师',where:'示例社区医院',topic:'擅长方向：呼吸道症状咨询',letter:'林'},{name:'周医生',role:'全科医学科 · 主任医师',where:'示例康养门诊',topic:'擅长方向：慢病随访、健康评估',letter:'周'}];
+const doctors=[{name:'林医生',role:'呼吸内科 · 主治医师',where:'示例社区医院',topic:'擅长方向：呼吸道症状咨询',letter:'林'},{name:'周医生',role:'全科医学科 · 主任医师',where:'示例康养门诊',topic:'擅长方向：慢病随访、健康评估',letter:'周'},{name:'许医生',role:'消化内科 · 主治医师',where:'示例综合医院',topic:'擅长方向：幽门螺杆菌感染与复查',letter:'许'}];
 const shops=[{name:'康宁医院便民药房（示例）',distance:'约 0.8 km',hours:'08:00–20:00',address:'示例地址 · 康宁路 18 号',fee:5},{name:'青禾社区门诊药房（示例）',distance:'约 1.5 km',hours:'09:00–19:00',address:'示例地址 · 青禾路 36 号',fee:7}];
 const state={aiView:'综合分析',paired:true,testing:false,progress:0,report:false,symptom:'',attached:false,review:false,doctor:0,shareRecords:true,channel:'图文',messages:[],session:false,shop:0,method:'即时配送',order:null,group:'全部',post:0,watch:false,member:'本人',family:false,metric:'心率',posts:[{name:'慢慢恢复的阿宁',group:'呼吸道康复',title:'康复期怎么记录每天的变化？',text:'我在日历里记下咳嗽、睡眠和活动情况，复诊时带给医生。大家习惯怎么记录？',likes:12,liked:false,comments:['我会把每天最困扰的一个症状写下来。']},{name:'小禾',group:'照护交流',title:'帮家里长辈建立健康档案',text:'我把检测结果和复诊安排放在一起，家里其他人也方便跟进。',likes:8,liked:false,comments:[]},{name:'山间',group:'慢病管理',title:'把监测记录带到复诊时看',text:'我会提前整理近一周的变化，和医生一起回顾。',likes:6,liked:false,comments:[]}]};
 const screen=document.getElementById('screen');
@@ -93,59 +177,74 @@ const demoDevice='data:image/webp;base64,UklGRsoXAABXRUJQVlA4IL4XAADQbQCdASokAeE
 const demoTime=()=>state.report?'刚刚生成':'2026-12-11 · 10:30';
 const kpi=(label,value,tag)=>'<div class="ref-kpi">'+icon('heart')+'<div><div class="ref-label">'+label+'</div><strong class="ref-value">'+value+'</strong></div>'+badge(tag,'green')+'</div>';
 const reportLink=(label='查看原始报告')=>go(label,'result','secondary');
-const trend=(multi=false)=>'<svg class="ref-chart" viewBox="0 0 320 68" preserveAspectRatio="none" role="img" aria-label="'+(multi?'三条指标模拟趋势':'检测风险模拟趋势')+'"><path d="M7 13H313 M7 31H313 M7 49H313 M7 66H313" stroke="#ddeaf6" fill="none"/><path d="M8 46 57 41 109 24 159 43 211 35 260 44 310 48 V66H8Z" fill="#deeffd"/><path d="M8 46 57 41 109 24 159 43 211 35 260 44 310 48" stroke="#4380d5" stroke-width="2" fill="none"/>'+(multi?'<path d="M8 55 57 51 109 54 159 35 211 48 260 42 310 51" stroke="#23a998" stroke-width="2" fill="none"/><path d="M8 60 57 57 109 62 159 53 211 57 260 53 310 59" stroke="#d39c42" stroke-width="2" fill="none"/>':'')+'</svg>';
-const reportItems=[['病毒风险','12<small>%</small>','低'],['报告完整度','95<small>%</small>','完整'],['样本状态','82<small>分</small>','合格']];
+const microbes=[
+ ['细菌','#2672cf',[16,13,19,10,14,13,10],96,'M7 5a4 4 0 0 1 6 0l6 7a4 4 0 0 1-6 6l-6-7a4 4 0 0 1 0-6zM9 9l2-2m1 6 2-2m1 5 2-2'],
+ ['病毒','#109d91',[23,20,25,28,15,22,12],94,'M5 12a7 7 0 1 1 14 0a7 7 0 1 1-14 0M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M10 10h1m3 3h1m-6 1h1'],
+ ['真菌','#d58a28',[8,7,11,7,5,6,8],93,'M12 21V8m-6 5 6 5 6-5M9 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 11a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M16 11a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0']
+];
+const trend=(multi=false)=>{
+ const series=multi?microbes:[['综合','#347de0',microbes[1][2].map((_,i)=>Math.max(...microbes.map(m=>m[2][i])))]];
+ const plot=series.map(([,color,values])=>{
+ const pts=values.map((v,i)=>[7+i*48,75-v*2.3]);
+ return (!multi?'<polygon points="7,75 '+pts.join(' ')+' 295,75" fill="#428bee19"/>':'')+'<polyline points="'+pts.join(' ')+'" stroke="'+color+'" stroke-width="2" fill="none"/>'+pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'" stroke="white"/>').join('');
+ }).join('');
+ return '<svg class="ref-chart" viewBox="0 0 302 80" preserveAspectRatio="none" role="img" aria-label="'+series.map(([n,,a])=>n+'风险百分比 '+a.join('、')).join('；')+'"><path d="M6 6H296M6 29H296M6 52H296M6 75H296" stroke="#dfeafa" stroke-dasharray="4 3"/>'+plot+'</svg>';
+};
+const dates='<div class="axis">'+[1,2,3,4,5,6,7].map(i=>'<span>'+(i===7?'本次':'第'+i+'次')+'</span>').join('')+'</div>';
+const key=()=>'<div class="keys">'+microbes.map(([n,c,v])=>'<span style="--ink:'+c+'">'+n+' '+v[6]+'%</span>').join('')+'</div>';
+const reportItems=[['综合风险','12%','低风险'],['报告完整度','95%','完整'],['样本质量','82 分','合格']];
 function home(){
  const services=[['summary','AI 问诊总结','doc',''],['ai','AI 智能分析','ai','teal'],['profile','健康趋势','heart',''],['devices','家人管理','group','violet']];
- return info('', '<div class="row start">'+badge(state.paired?'设备已连接':'设备待连接','green')+'<h3>智能吹气检测仪</h3></div><div class="ref-device-body"><img src="'+demoDevice+'" alt="吹气式检测仪"><div><dl><dt>设备状态</dt><dd>'+(state.paired?'正常':'未连接')+'</dd><dt>上次检测</dt><dd>'+(state.report?'刚刚':'历史样例')+'</dd><dt>数据同步</dt><dd>模拟</dd></dl>'+go('开始吹气检测','detect','primary ref-pill')+'</div></div>','ref-device')+
- '<p class="ref-note">设备连接状态和检测数据均为演示。</p>'+
- info('', '<div class="ref-assistant"><span class="ref-bot" aria-hidden="true">••</span><div><div class="row"><h3>AI 健康助手</h3>'+act('开始咨询','openSymptoms','link')+'</div><p>整理症状、解读报告，准备医生问诊。</p></div></div>')+
- info('', '<div class="row"><h3 class="ref-title">在线检测结果</h3>'+go('查看报告','result','link')+'</div><div class="ref-home-report">'+dial()+'<div><span class="ref-label">风险值</span><strong class="ref-value">12%</strong></div><div><span class="ref-label">近 7 次检测</span>'+trend()+'</div></div><div class="ref-foot"><span>'+displayReport()+'</span><span>样本质量 82 分</span></div>')+
- info('', '<div class="row"><div class="row start">'+sym('doc')+'<div><h3>症状自查</h3><p>记录症状并生成问诊摘要</p></div></div>'+act('立即自查','openSymptoms','primary')+'</div>')+
- '<h3 class="ref-title">快捷功能</h3><div class="ref-quad ref-shortcuts">'+services.map(([to,label,n,c])=>go(sym(n,c)+label,to,'tile')).join('')+'</div>'+
- '<div class="ref-section-action">'+go('医生咨询','doctors','link')+go('附近购药','pharmacy','link')+go('病友社群','community','link')+'</div>';
+ return info('', '<div class="row"><h3>智能吹气检测仪</h3>'+badge(state.paired?'● 已连接':'未连接','green')+'</div><div class="ref-device-body"><img src="'+demoDevice+'" alt="吹气式检测仪"><div><b>三类微生物同步检测</b><p>细菌 · 病毒 · 真菌</p><p class="minor">KW-01 · '+(state.report?'刚刚完成检测':'演示设备')+'</p>'+go('开始吹气检测','detect','primary ref-pill')+'</div></div>','ref-device')+
+ info('', '<div class="ref-assistant"><span class="ref-bot" aria-hidden="true">••</span><div class="row"><div><h3>AI 健康助手</h3><p class="minor">描述不适，整理问诊资料</p></div>'+act('立即自查','openSymptoms','secondary')+'</div></div>')+
+ info('', '<div class="row"><h3>在线检测结果</h3>'+go('查看报告','result','link')+'</div><div class="ref-home-report">'+dial()+'<div><span class="ref-label">风险值</span><strong class="ref-value">12%</strong></div><div><span class="ref-label">近 7 次检测</span>'+trend()+'</div></div>'+key(),'home-data')+
+ info('', '<div class="row"><h3>在线问诊</h3><span class="ref-label">图文 · 语音 · 视频</span></div><div class="ref-grid">'+go(icon('chat')+'医生咨询','doctors','secondary')+go(icon('box')+'附近购药','pharmacy','secondary')+'</div>','quick-care')+
+ '<div class="ref-quad ref-shortcuts">'+services.map(([to,label,n,c])=>go(sym(n,c)+label,to,'tile')).join('')+'</div>';
 }
 function result(){
- const variants=[['甲型流感','未检出','96%','teal'],['乙型流感','未检出','94%','teal'],['呼吸道合胞病毒','待复核','93%','']];
- return info('', '<div class="center">'+dial('big')+'<p>检测完成</p>'+act('带报告进入 AI 分析','useReport','primary')+'</div><div>'+reportItems.map(x=>kpi(...x)).join('')+'</div>','ref-result-hero')+
- info('', '<div class="ref-result-device">'+sym('detect','teal')+'<div><h3>智能吹气检测仪 '+badge('演示设备','green')+'</h3><p>设备编号 KW-01 · '+demoTime()+'</p></div></div>')+
- info('呼吸项目分析', '<div class="ref-triple">'+variants.map(([name,value,quality,c])=>'<div class="ref-panel"><h3>'+name+'</h3>'+sym('detect',c)+'<span class="ref-label">示例：'+value+'</span><div class="ref-mini"><span class="ref-label">信号完整度</span><strong>'+quality+'</strong></div></div>').join('')+'</div>')+
- info('近期趋势 <span class="ref-label">近 7 次模拟检测</span>',trend()+'<div class="row ref-label"><span>第 1 次</span><span>第 7 次 · 12%</span></div>')+
- info('关键解读',lines(['本页风险、趋势和项目状态均为示例。','可将检测报告和症状摘要一起交给医生查看。'])+'<div class="ref-section-action">'+act('带报告匹配医生','referReport')+'</div>');
+ return info('', '<div class="center">'+dial('big','低风险','检测完成')+act('带报告进入 AI 分析','useReport','link')+'</div><div>'+reportItems.map(x=>kpi(...x)).join('')+'</div>','ref-result-hero')+
+ info('', '<div class="ref-result-device"><img src="'+demoDevice+'" alt=""><div><h3>智能吹气检测仪</h3><p>KW-01 · 同步检测</p></div><span class="ref-label">'+demoTime()+'</span></div>')+
+ info('微生物风险分析 <small>三项同步检测</small>', '<div class="ref-triple">'+microbes.map(([name,c,v,q,d])=>'<div class="organism" style="--ink:'+c+'"><b>'+name+'</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="'+d+'"/></svg><span class="ref-ok">低风险</span><div class="ref-grid"><span>风险值<b>'+v[6]+'%</b></span><span>完整度<b>'+q+'%</b></span></div></div>').join('')+'</div>')+
+ info('近期趋势 <small>近 7 次综合风险</small>',trend()+dates)+
+ info('关键解读',lines(['三项均处于低风险区间。综合值取三项最高值，本次为病毒项 12%。','上次为 22%，本次下降 10 个百分点。模拟分值不能判断是否感染。'])+'<div class="row follow"><span>想进一步了解检测结果？</span>'+act('带报告匹配医生','referReport','primary')+'</div>');
 }
 const aiViews=['综合分析','风险解读','历史对比','健康建议'];
+function radar(){
+ const coords=s=>s.map((v,i)=>[80+Math.sin(i*1.257)*v*.47,69-Math.cos(i*1.257)*v*.47]);
+ const levels=[82,95,...microbes.map(m=>m[3])],labels=['样本质量','报告','细菌','病毒','真菌'];
+ return '<div class="radar"><svg viewBox="0 0 160 136" role="img" aria-label="样本质量和四项完整度">'+[100,75,50,25].map(n=>'<polygon points="'+coords(Array(5).fill(n)).join(' ')+'" stroke="#d4e4f6" fill="#f6faff"/>').join('')+'<polygon points="'+coords(levels).join(' ')+'" fill="#438bdb40" stroke="#4285d7" stroke-width="2"/>'+coords(levels).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#307ddd"/>').join('')+coords([125,139,130,130,139]).map(([x,y],i)=>'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" fill="#476581">'+labels[i]+'</text>').join('')+'</svg><div>'+levels.map((v,i)=>'<div class="row">'+labels[i]+(i?'完整度':'')+'<b>'+v+(i?'%':' 分')+'</b></div>').join('')+'</div></div>';
+}
 function overviewPanel(){
- return info(sectionIcon('doc','本次报告概览'),
-  '<div class="row"><span>报告来源</span>'+badge(displayReport())+'</div>'+
-  '<div class="ref-line"></div><div class="row"><span>记录时间</span><span class="ref-label">'+demoTime()+'</span></div>'+
-  '<div class="ref-line"></div><div class="row"><span>样本类型</span><span class="ref-label">呼气样本</span></div>')+
- info(sectionIcon('detect','关键指标'),
-  '<div class="ref-triple">'+mini('样本质量','82 分')+mini('报告完整度','95%')+mini('项目状态','待复核')+'</div>');
+ return info('本次报告概览','<div class="ref-ai-risk">'+dial()+'<div><p>细菌、病毒、真菌三项均为低风险。病毒项降幅最大，较上次下降 10 个百分点。</p><div class="ref-legend">综合风险 12% · 模拟评估</div></div></div>')+
+ info('趋势变化 <small>近 7 次检测</small>',key()+trend(true)+dates)+
+ info('关键指标','<div class="ref-quad">'+mini('综合风险','12%')+mini('样本质量','82 分')+mini('完整度','95%')+mini('检测项目','3 项')+'</div>')+
+ info('检测质量评估',radar())+
+ info('AI 解读与建议','<div class="ref-assistant"><span class="ref-bot">••</span><p>真菌项从 6% 升至 8%，仍在演示低风险区间。检测分值不能确定病因。有不适时，可记录症状变化，带报告咨询医生。</p></div>')+questionnaire();
 }
 function riskPanel(){
  return info(sectionIcon('heart','本次风险分级'),
-  '<div class="ref-ai-risk">'+dial()+'<p>「低风险」是这份示例报告的分级。分级和项目状态是两项信息，仍可在原始报告里查看标为「待复核」的项目。</p></div>')+
+  '<div class="ref-ai-risk">'+dial()+'<p>三项风险值分别为细菌 10%、病毒 12%、真菌 8%。综合分级取三项中的最高值，表示模拟信号水平。</p></div>')+
  info(sectionIcon('doc','结果解读边界'),
   lines(['风险分级用于演示界面，无法据此判断个人是否感染。','需要核实结果时，可把完整报告和症状记录交给医生。']));
 }
 function historyPanel(){
- return info(sectionIcon('heart','近 7 次检测趋势'),trend(true)+
-  '<div class="row ref-label"><span>第 1 次</span><span>第 7 次</span></div>'+
-  '<div class="ref-legend"><span>● 示例风险</span><span class="ref-ok">● 样本质量</span><span class="ref-warm">● 信号完整度</span></div>')+
+ return info(sectionIcon('heart','近 7 次检测趋势'),key()+trend(true)+dates)+
  info(sectionIcon('doc','历史记录'),
   '<p>趋势图使用演示数据。可在档案里回看检测记录和健康趋势。</p>'+
   '<div class="ref-section-action">'+go('查看健康档案','profile','secondary')+'</div>');
 }
-function advicePanel(){
+function questionnaire(){
  const form='<form id="ai-form"><label class="field">描述你的症状<textarea name="symptom" maxlength="600" required placeholder="例如：咳嗽两天，昨晚开始乏力">'+esc(state.symptom)+'</textarea></label><div class="tabs">'+act('填入示例症状','sample','chip')+'</div><label class="choice"><input type="checkbox" name="attach" '+(state.attached?'checked':'')+'> 加入最近的检测报告</label><div class="actions"><button class="primary" type="submit">生成演示分析</button></div></form>';
+ return info(sectionIcon('chat','补充症状并生成问诊总结'),form)+(state.review?go('查看 AI 问诊总结','summary','primary full'):'');
+}
+function advicePanel(){
  return info(sectionIcon('heart','就诊准备'),
   lines(['记下不适从什么时候开始、近期有无变化。','准备好想向医生确认的问题。'])+
   '<div class="ref-section-action">'+go('匹配医生','doctors')+'</div>')+
- info(sectionIcon('chat','补充症状并生成问诊总结'),form)+
- (state.review?go('查看 AI 问诊总结','summary','primary full'):'');
+ questionnaire();
 }
 const aiPanels={
- '综合分析':()=>overviewPanel()+riskPanel()+historyPanel()+advicePanel(),
+ '综合分析':overviewPanel,
  '风险解读':riskPanel,
  '历史对比':historyPanel,
  '健康建议':advicePanel
@@ -156,30 +255,39 @@ function ai(){
  '<div class="ref-tabs" role="group" aria-label="AI 分析分类">'+nav+'</div>'+
  '<div id="ai-tab-panel" aria-label="'+state.aiView+'">'+aiPanels[state.aiView]()+'</div>';
 }
+const exampleSymptoms='近两周饭后上腹胀痛，伴反酸、嗳气。';
 function summary(){
- return info('', '<div class="ref-profile">'+sym('profile')+'<div><h3>本人 '+badge('演示','green')+'</h3><p>就诊资料</p></div><div class="ref-label">记录时间<br>'+demoTime()+'</div></div>')+
- info(sectionIcon('doc','主诉与症状'),'<p class="preserve">'+esc(state.symptom||'示例：咳嗽两天，昨晚开始乏力。')+'</p><div class="ref-foot"><span>症状来源：本人记录</span><span>待医生复核</span></div>')+
- info(sectionIcon('detect','吹气检测结果'),'<div class="row"><span class="ref-label">'+(state.attached?'呼气检测演示报告':'尚未附加检测报告')+'</span>'+reportLink('查看报告')+'</div>'+(state.attached?'<div class="ref-triple">'+mini('风险值','12%')+mini('样本质量','82 分')+mini('完整度','95%')+'</div>':''))+
- info(sectionIcon('ai','AI 辅助解读'),lines(['已整理症状、检测和就诊资料。','请在咨询时结合症状变化，由医生进一步评估。']))+
- info(sectionIcon('heart','建议的诊疗方案'),'<div class="row"><span class="ref-label">诊疗与康复安排</span>'+badge('待医生确认','green')+'</div><div class="ref-line"></div><div class="ref-triple"><div class="ref-mini">就诊咨询</div><div class="ref-mini">用药确认</div><div class="ref-mini">后续随访</div></div>')+
- info(sectionIcon('box','用药参考'),'<p>咨询医生或药师后，可在附近药房查看配送或自取方式。</p><div class="ref-section-action">'+go('查看附近药房','pharmacy','link')+'</div>')+
- info(sectionIcon('heart','生活建议'),'<div class="ref-quad"><span class="ref-mini">记录症状</span><span class="ref-mini">记录睡眠</span><span class="ref-mini">整理用药</span><span class="ref-mini">带上报告</span></div>')+
- info(sectionIcon('chat','就诊提醒'),'<p>问诊时可一并提供本次吹气报告和症状记录。</p><div class="ref-summary-actions">'+act('保存到档案','saveSummary')+act('分享摘要','shareSummary')+go('匹配医生','doctors','primary')+'</div>');
+ const sample=!state.review||state.example;
+ const tags=sample?['上腹胀痛','反酸','嗳气']:['本人填写','待医生评估'];
+ const top=info('', '<div class="ref-profile">'+sym('profile')+'<div><h3>'+(sample?'陈女士 · 32 岁':'本人')+'</h3><p>'+(sample?'消化内科 · 示例':'自主问诊')+'</p></div><div class="ref-label">'+(sample?'外院报告 · C13<br>2026-12-11':'症状记录<br>本次问诊')+'</div></div>'+(state.review?act(sample?'返回我的总结':'查看 C13 阳性示例','toggleExample','link'):'') )+
+ info(sectionIcon('doc','主诉与症状'),'<p class="preserve">'+esc(sample?exampleSymptoms:state.submitted.symptom)+'</p><div class="tags">'+tags.map(t=>badge(t)).join('')+'</div>');
+ const report=sample?
+ info(sectionIcon('detect','¹³C 尿素呼气试验')+'<small>外院报告示例</small>','<div class="row"><p>幽门螺杆菌（Hp）</p><b class="positive">阳性（+）</b></div><div class="ref-triple">'+mini('DOB 值','18.6‰')+mini('本例参考值','＜4‰')+mini('检测方式','¹³C')+'</div><p>该报告由外院提供，独立于智呼设备的三类微生物检测。</p>')+
+ info(sectionIcon('ai','AI 智能解读'),lines(['本例结果高于报告参考值，提示存在幽门螺杆菌感染。','数值高低不能直接说明病情轻重。上腹不适是否与感染有关，需结合病史评估。']))+
+ info(sectionIcon('heart','建议的治疗方案')+'<small>由消化科医生确认</small>','<p>治疗目标为根除幽门螺杆菌。医生会结合药物过敏史、既往治疗及抗生素使用情况选择方案。</p><div class="ref-triple plan">'+mini('就诊评估','核对病史')+mini('根除治疗','示例 14 天')+mini('复查确认','呼气试验')+'</div>')+
+ info(sectionIcon('box','用药参考')+'<small>科普示例 · 请遵医嘱</small>','<p>含铋四联方案包括抑酸药、铋剂和两种抗生素。具体药物及剂量以医生处方为准，请勿自行配药。</p><p>就诊时带上现用药物清单，向医生说明过敏史，确认服药时间及漏服处理方式。</p>'):
+ info(sectionIcon('detect','吹气检测结果'),'<div class="row"><span class="ref-label">'+(state.submitted.attached?'呼气检测演示报告':'尚未附加检测报告')+'</span>'+reportLink('查看报告')+'</div>'+(state.submitted.attached?key():''))+
+ info(sectionIcon('ai','AI 智能解读'),'<p>'+(state.submitted.attached?'三类微生物模拟风险均较低，仍需结合症状和病史评估。':'本次仅记录了症状，尚无检测数据可供对照。')+'</p>')+
+ info(sectionIcon('heart','诊疗安排'),'<p>记录症状开始时间及变化，咨询医生是否需要进一步检查。</p>')+
+ info(sectionIcon('box','用药参考'),'<p>向医生提供正在使用的药物及过敏史，确认用药方案。</p>'+go('查看附近药房','pharmacy','link'));
+ return top+report+info(sectionIcon('heart','生活建议'),'<div class="ref-quad habits">'+['记录症状','规律作息','整理用药','按时随访'].map((v,i)=>'<span>'+icon(['doc','watch','box','chat'][i])+v+'</span>').join('')+'</div>')+
+ info(sectionIcon('chat','复诊提醒'),'<p>'+(sample?'完成抗生素治疗至少 4 周后复查，提前向医生确认抑酸药停用安排。':'复诊时可带上用药记录和症状变化情况。')+'</p><div class="ref-summary-actions">'+act('保存到档案','saveSummary')+act('分享摘要','shareSummary')+go('匹配医生','doctors','primary')+'</div>')+
+ (sample?'<div class="sources">模拟病例 · <a href="https://gi.org/journals-publications/ebgi/schoenfeld_sep2024/" target="_blank" rel="noopener">治疗及复查参考 · ACG 指南 ↗</a></div>':'');
 }
 function detect(){return heading('吹气检测','选择设备并体验检测过程')+card('<div class="row start">'+sym('detect','teal')+'<div><h3>吹气式检测仪</h3><p>'+ (state.paired?'已连接 · KW-01 演示设备':'等待配对')+'</p></div></div>')+
 (state.testing?card('<div class="ring">'+state.progress+'%</div><h3>正在生成演示报告</h3><progress max="100" value="'+state.progress+'"></progress>'+act('取消检测','cancel','link'),'center'):
-card('<h3>演示检测流程</h3><ol class="steps"><li>确认设备连接状态</li><li>根据仪器界面提示完成吹气采样</li><li>在 App 查看检测报告</li></ol>'+ (state.paired?act('开始模拟检测','start','primary full'):act('配对演示设备','pair','primary full'))))+
+card('<h3>演示检测流程</h3><ol class="steps"><li>确认设备连接状态</li><li>吹气采样，同步检测细菌、病毒和真菌</li><li>在 App 查看检测报告</li></ol>'+ (state.paired?act('开始模拟检测','start','primary full'):act('配对演示设备','pair','primary full'))))+
 (state.report?go('查看本次报告','result','secondary full'):go('先看示例报告','result','secondary full'));}
 function doctorList(){
 const respiratory=state.attached||/咳|呼吸|咽|鼻|痰/.test(state.symptom);
-const matched=state.symptom||state.attached?(respiratory?0:1):null;
-const options=matched===1?[1,0]:[0,1];
+const matched=history.state?.zhihuFrom==='summary'&&(!state.review||state.example)?2:state.symptom||state.attached?(respiratory?0:1):null;
+const options=matched===2?[2,1,0]:matched===1?[1,0,2]:[0,1,2];
 return heading('匹配医生','按咨询方向选择医生 · 演示名单')+
 (state.symptom?'<div class="notice">可在咨询前勾选附上已填写的症状摘要。</div>':'')+
 options.map(i=>{const d=doctors[i];return card('<div class="row"><div class="row start"><span class="symbol avatar">'+d.letter+'</span><div><h3>'+d.name+'</h3><p>'+d.role+'</p></div></div>'+(i===matched?badge('方向匹配','green'):'')+'</div><p>'+d.where+' · '+d.topic+'</p><div class="actions">'+act('选择'+d.name,'doctor','primary',i)+'</div>')}).join('');}
 function consult(){const d=doctors[state.doctor];return heading(d.name+' · 在线咨询',d.role+' · 模拟沟通')+
 '<div class="tabs">'+['图文','语音','视频'].map(c=>act(c,'channel','chip '+(state.channel===c?'active':''),c)).join('')+'</div>'+
-card('<label class="choice"><input type="checkbox" data-change="share" '+(state.shareRecords?'checked':'')+'> 本次咨询附上问诊摘要 '+(state.attached?'和检测报告':'')+'</label><div class="divider"></div>'+
+card('<label class="choice"><input type="checkbox" data-change="share" '+(state.shareRecords?'checked':'')+'> 本次咨询附上问诊摘要 '+(state.doctor===2&&(!state.review||state.example)?'和外院 C13 示例报告':state.attached?'和检测报告':'')+'</label><div class="divider"></div>'+
 (state.channel==='图文'?'<div class="bubble">这里是图文咨询演示。可以输入一条消息体验发送。</div>'+state.messages.map(m=>'<div class="bubble mine">'+esc(m)+'</div>').join('')+'<form class="compose" id="message-form"><input name="message" aria-label="咨询消息" placeholder="输入咨询消息" maxlength="300" required><button class="primary">发送</button></form>':
 '<div class="center">'+sym(state.channel==='视频'?'video':'call','teal')+'<h3>'+(state.session?'模拟'+state.channel+'已接通':'等待发起'+state.channel+'咨询')+'</h3><div class="actions">'+act(state.session?'结束模拟通话':'发起模拟'+state.channel,'session','primary')+'</div></div>'))+
 '<div class="actions">'+go('查看附近药房','pharmacy','secondary full')+'</div>';}
@@ -203,7 +311,7 @@ section('讨论')+card((p.comments.length?p.comments.map(c=>'<div class="bubble"
 function profile(){const isSelf=state.member==='本人';return heading('电子健康档案','查看检测、问诊与设备记录')+
 '<select class="switcher" aria-label="档案成员" data-change="member"><option>本人</option>'+(state.family?'<option '+(!isSelf?'selected':'')+'>家属（演示）</option>':'')+'</select>'+
 (isSelf?card('<div class="row start">'+sym('doc','teal')+'<div><h3>检测记录</h3><p>'+displayReport()+'</p></div></div><div class="actions">'+go('查看检测报告','result')+'</div>')+
-card('<h3>问诊记录</h3><p>'+(state.saved?'AI 问诊总结已存档':state.messages.length?'已有本次图文咨询消息':'暂无新的问诊记录')+'</p><div class="actions two">'+go('查看问诊总结','summary')+go('查看咨询','consult')+'</div>'):
+card('<h3>问诊记录</h3><p>'+(state.saved?'AI 问诊总结已存档':state.messages.length?'已有本次图文咨询消息':'暂无新的问诊记录')+'</p><div class="actions two">'+act('查看问诊总结','archivedSummary')+go('查看咨询','consult')+'</div>'):
 card('<h3>家属检测记录</h3><p>已开启模拟共享 · 暂无新增检测</p>'))+
 card('<div class="row"><h3>健康趋势</h3>'+badge(isSelf&&state.watch?'手表已连接':'演示数据','green')+'</div><div class="tabs" style="margin-top:10px">'+['心率','睡眠','步数'].map(m=>act(m,'metric','chip '+(state.metric===m?'active':''),m)).join('')+'</div><div class="row"><span>'+state.metric+' · 近 7 天</span><b>'+({心率:'72 次/分',睡眠:'7.2 小时',步数:'4,860 步'})[state.metric]+'</b></div>'+chart(true))+
 go('设备与家庭共享','devices','primary full');}
@@ -218,7 +326,7 @@ function render(reset=false){
  const header=document.getElementById('header');
 
  header.closest('.phone').dataset.page=page;
- const labels={home:['智呼','AI 呼吸检测'],result:['在线检测结果','吹气检测报告'],ai:['AI 智能分析','检测报告和症状解读'],summary:['AI 问诊总结','就诊资料']};
+ const labels={home:['智呼','AI 呼吸健康助手'],result:['在线检测结果','吹气检测报告'],ai:['AI 智能分析','检测报告和症状解读'],summary:['AI 问诊总结','就诊资料']};
  const ref=labels[page];
  const brand='<img src="data:image/webp;base64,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" alt="">';
  const entry=history.state;
@@ -255,11 +363,13 @@ const actions={
  returnTo,
  openSymptoms(){state.aiView='健康建议';navigate('ai',{focus:true})},
  showForm(){state.aiView='健康建议';render();screen.querySelector('#ai-form textarea').focus()},
+ archivedSummary(){if(state.saved){state.example=state.saved.sample;if(!state.example)state.submitted=state.saved.submitted}navigate('summary')},
+ toggleExample(){state.example=!state.example;render(true)},
  async shareSummary(){
-  const text='智呼 · 演示问诊摘要\n症状：'+(state.symptom||'尚未填写')+'\n'+(state.attached?'已附演示检测报告':'未附加检测报告');
+  const text=!state.review||state.example?'智呼 · 模拟病例\n'+exampleSymptoms+'\n外院 C13 报告示例：幽门螺杆菌阳性，请由消化科医生评估。':'智呼 · 演示问诊摘要\n症状：'+state.submitted.symptom+'\n'+(state.submitted.attached?'已附演示检测报告':'未附加检测报告');
   try{await navigator.clipboard.writeText(text);toast('演示摘要已复制')}catch{toast('无法访问剪贴板，可手动复制页面摘要')}
  },
- saveSummary(){state.saved=true;toast('已保存演示总结到档案')},
+ saveSummary(){state.saved={sample:!state.review||state.example,submitted:state.submitted};toast('已保存演示总结到档案')},
  doctor(i){if(state.doctor!==Number(i))state.messages=[];state.doctor=Number(i);state.session=false;state.channel='图文';navigate('consult')},
  channel(c){state.channel=c;state.session=false;render()},
  session(){state.session=!state.session;render()},
@@ -283,7 +393,7 @@ document.addEventListener('change',e=>{
 screen.addEventListener('input',e=>{if(e.target.name==='symptom')state.symptom=e.target.value});
 screen.addEventListener('submit',e=>{
  e.preventDefault();const form=e.target, data=new FormData(form);
- if(form.id==='ai-form'){const symptom=data.get('symptom').trim();if(!symptom){toast('请先填写症状');return}state.symptom=symptom;state.attached=data.has('attach');state.review=true;navigate('summary')}
+ if(form.id==='ai-form'){const symptom=data.get('symptom').trim();if(!symptom){toast('请先填写症状');return}state.symptom=symptom;state.attached=data.has('attach');state.example=false;state.submitted={symptom,attached:state.attached};state.review=true;navigate('summary')}
  if(form.id==='message-form'){const message=data.get('message').trim();if(!message)return;state.messages.push(message);render();screen.querySelector('.compose input').focus()}
  if(form.id==='comment-form'){const comment=data.get('comment').trim();if(!comment)return;state.posts[state.post].comments.push(comment);render();screen.querySelector('.compose input').focus()}
  if(form.id==='order-form'){const s=shops[state.shop],delivery=state.method==='即时配送';const address=delivery?data.get('address').trim():s.address;if(!address){toast('请填写演示收货地址');return}state.order={method:state.method,address,shop:state.shop,total:18+(delivery?s.fee:0)};navigate('receipt',{replace:true})}
