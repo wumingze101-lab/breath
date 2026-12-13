@@ -54,7 +54,35 @@ const heading=(label,text)=>'<div class="heading"><h2>'+label+'</h2><p>'+text+'<
 const chart=(tall=false)=>'<svg class="chart '+(tall?'tall':'')+'" viewBox="0 0 300 63" preserveAspectRatio="none" role="img" aria-label="演示趋势图"><path d="M0 15H300 M0 36H300 M0 57H300" stroke="#e0edf5" fill="none"/><path d="M2 46 48 31 91 41 136 18 180 29 221 14 263 26 298 18" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>';
 const displayReport=()=>state.report?'本次检测演示报告':'示例检测报告';
 const activePage=()=>Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'home';
-function navigate(to){if(activePage()===to){render();return}location.hash=to}
+let renderedHash;
+function renderLocation(){
+ if(renderedHash===location.hash)return;
+ renderedHash=location.hash;
+ render(true);
+ screen.scrollTop=history.state?.zhihuScroll??0;
+}
+function navigate(to,{tab=false,replace=false,focus=false}={}){
+ const from=activePage();
+ if(from!==to){
+  const current=history.state??{};
+  if(replace){
+   history.replaceState({...current,zhihuScroll:0},'', '#'+to);
+  }else{
+   history.replaceState({...current,zhihuScroll:screen.scrollTop},'');
+   history.pushState({zhihuFrom:from,zhihuTab:tab},'', '#'+to);
+  }
+  renderLocation();
+ }
+ if(focus)screen.querySelector('#ai-form textarea').focus();
+}
+function returnTo(target){
+ const from=history.state?.zhihuFrom;
+ if(from&&(!target||target===from)){
+  history.back();
+ }else{
+  navigate(target||parents[activePage()]||'home',{replace:true,tab:true});
+ }
+}
 function toast(text){const el=document.getElementById('toast');el.textContent=text;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.textContent='',2600)}
 const info=(title,body,cls='')=>'<section class="ref-card '+cls+'">'+(title?'<h3 class="ref-title">'+title+'</h3>':'')+body+'</section>';
 const sectionIcon=(key,label)=>icon(key)+label;
@@ -72,19 +100,19 @@ function home(){
  const services=[['summary','AI 问诊总结','doc',''],['ai','AI 智能分析','ai','teal'],['profile','健康趋势','heart',''],['devices','家人管理','group','violet']];
  return info('', '<div class="row start">'+badge(state.paired?'设备已连接':'设备待连接','green')+'<h3>智能吹气检测仪</h3></div><div class="ref-device-body"><img src="'+demoDevice+'" alt="吹气式检测仪"><div><dl><dt>设备状态</dt><dd>'+(state.paired?'正常':'未连接')+'</dd><dt>上次检测</dt><dd>'+(state.report?'刚刚':'历史样例')+'</dd><dt>数据同步</dt><dd>模拟</dd></dl>'+go('开始吹气检测','detect','primary ref-pill')+'</div></div>','ref-device')+
  '<p class="ref-note">设备连接状态和检测数据均为演示。</p>'+
- info('', '<div class="ref-assistant"><span class="ref-bot" aria-hidden="true">••</span><div><div class="row"><h3>AI 健康助手</h3>'+go('开始咨询','ai','link')+'</div><p>整理症状、解读报告，准备医生问诊。</p></div></div>')+
+ info('', '<div class="ref-assistant"><span class="ref-bot" aria-hidden="true">••</span><div><div class="row"><h3>AI 健康助手</h3>'+act('开始咨询','openSymptoms','link')+'</div><p>整理症状、解读报告，准备医生问诊。</p></div></div>')+
  info('', '<div class="row"><h3 class="ref-title">在线检测结果</h3>'+go('查看报告','result','link')+'</div><div class="ref-home-report">'+dial()+'<div><span class="ref-label">风险值</span><strong class="ref-value">12%</strong></div><div><span class="ref-label">近 7 次检测</span>'+trend()+'</div></div><div class="ref-foot"><span>'+displayReport()+'</span><span>样本质量 82 分</span></div>')+
- info('', '<div class="row"><div class="row start">'+sym('doc')+'<div><h3>症状自查</h3><p>记录症状并生成问诊摘要</p></div></div>'+go('立即自查','ai','primary')+'</div>')+
+ info('', '<div class="row"><div class="row start">'+sym('doc')+'<div><h3>症状自查</h3><p>记录症状并生成问诊摘要</p></div></div>'+act('立即自查','openSymptoms','primary')+'</div>')+
  '<h3 class="ref-title">快捷功能</h3><div class="ref-quad ref-shortcuts">'+services.map(([to,label,n,c])=>go(sym(n,c)+label,to,'tile')).join('')+'</div>'+
  '<div class="ref-section-action">'+go('医生咨询','doctors','link')+go('附近购药','pharmacy','link')+go('病友社群','community','link')+'</div>';
 }
 function result(){
  const variants=[['甲型流感','未检出','96%','teal'],['乙型流感','未检出','94%','teal'],['呼吸道合胞病毒','待复核','93%','']];
- return info('', '<div class="center">'+dial('big')+'<p>检测完成</p>'+act('查看 AI 解读','useReport','link')+'</div><div>'+reportItems.map(x=>kpi(...x)).join('')+'</div>','ref-result-hero')+
+ return info('', '<div class="center">'+dial('big')+'<p>检测完成</p>'+act('带报告进入 AI 分析','useReport','primary')+'</div><div>'+reportItems.map(x=>kpi(...x)).join('')+'</div>','ref-result-hero')+
  info('', '<div class="ref-result-device">'+sym('detect','teal')+'<div><h3>智能吹气检测仪 '+badge('演示设备','green')+'</h3><p>设备编号 KW-01 · '+demoTime()+'</p></div></div>')+
  info('呼吸项目分析', '<div class="ref-triple">'+variants.map(([name,value,quality,c])=>'<div class="ref-panel"><h3>'+name+'</h3>'+sym('detect',c)+'<span class="ref-label">示例：'+value+'</span><div class="ref-mini"><span class="ref-label">信号完整度</span><strong>'+quality+'</strong></div></div>').join('')+'</div>')+
  info('近期趋势 <span class="ref-label">近 7 次模拟检测</span>',trend()+'<div class="row ref-label"><span>第 1 次</span><span>第 7 次 · 12%</span></div>')+
- info('关键解读',lines(['本页风险、趋势和项目状态均为示例。','可将检测报告和症状摘要一起交给医生查看。'])+'<div class="ref-section-action">'+act('带报告进入 AI 分析','useReport','primary')+act('带报告匹配医生','referReport')+'</div>');
+ info('关键解读',lines(['本页风险、趋势和项目状态均为示例。','可将检测报告和症状摘要一起交给医生查看。'])+'<div class="ref-section-action">'+act('带报告匹配医生','referReport')+'</div>');
 }
 const aiViews=['综合分析','风险解读','历史对比','健康建议'];
 function riskPanel(){return info(sectionIcon('heart','风险分析'),'<div class="ref-ai-risk">'+dial()+'<div><p>示例结果为低风险。可补充自己的症状，供后续问诊参考。</p><div class="ref-legend"><span class="ref-ok">● 低风险</span><span class="ref-warm">● 中风险</span><span>● 高风险</span></div></div></div>');}
@@ -95,7 +123,7 @@ function advicePanel(){return info(sectionIcon('ai','AI 解读与建议'),'<div 
 function ai(){
  const content={
    综合分析:()=>riskPanel()+trendPanel()+metricsPanel()+radarPanel()+advicePanel(),
-   风险解读:()=>riskPanel()+metricsPanel()+advicePanel()+reportLink(),
+   风险解读:()=>riskPanel()+metricsPanel()+advicePanel(),
    历史对比:()=>trendPanel()+radarPanel()+go('查看健康档案','profile','secondary'),
    健康建议:()=>advicePanel()+info('就医准备','<p>填写症状与近期变化，把摘要给医生查看。</p><div class="ref-section-action">'+go('匹配医生','doctors')+'</div>')
  };
@@ -142,7 +170,7 @@ card('<form id="order-form"><h3>履约方式</h3><div class="choice"><label><inp
 '<div class="divider"></div><div class="row"><span>演示商品 × 1</span><b class="price">¥ 18.00</b></div><p>配送费 ¥ '+(state.method==='即时配送'?s.fee.toFixed(2):'0.00')+'</p><div class="actions"><button class="primary">提交模拟订单</button></div></form>');}
 function receipt(){if(!state.order)return heading('订单详情','暂无模拟订单')+go('查看附近药房','pharmacy','primary full');
 const o=state.order;return heading('订单提交成功','演示订单 · '+o.method)+
-card('<div class="row"><h3>'+shops[o.shop].name+'</h3>'+badge(o.method==='即时配送'?'待配送':'待自取','green')+'</div><div class="divider"></div><p>'+esc(o.address)+'</p><div class="row choice"><span>演示合计</span><b class="price">¥ '+o.total.toFixed(2)+'</b></div>')+go('返回附近药房','pharmacy','primary full');}
+card('<div class="row"><h3>'+shops[o.shop].name+'</h3>'+badge(o.method==='即时配送'?'待配送':'待自取','green')+'</div><div class="divider"></div><p>'+esc(o.address)+'</p><div class="row choice"><span>演示合计</span><b class="price">¥ '+o.total.toFixed(2)+'</b></div>')+act('返回附近药房','returnTo','primary full','pharmacy');}
 function community(){return heading('康养社群','按主题查找病友经验和照护交流')+
 '<div class="tabs">'+groups.map(g=>act(g,'group','chip '+(state.group===g?'active':''),g)).join('')+'</div>'+
 state.posts.map((p,i)=>state.group==='全部'||p.group===state.group?'<button class="card click" data-action="post" data-arg="'+i+'">'+badge(p.group,'green')+'<h3 style="margin-top:7px">'+p.title+'</h3><p>'+p.text+'</p><p class="meta">'+p.name+' · '+p.likes+' 鼓励 · '+p.comments.length+' 评论</p></button>':'').join('');}
@@ -159,7 +187,7 @@ go('设备与家庭共享','devices','primary full');}
 function devices(){return heading('设备与家庭共享','管理检测仪、智能手表与家属查看权限')+
 card('<div class="row start">'+sym('detect','teal')+'<div><h3>吹气式检测仪</h3><p>'+(state.paired?'已连接 KW-01':'未连接')+'</p></div></div><div class="actions">'+act(state.paired?'断开演示检测仪':'连接演示检测仪','pair')+'</div>')+
 card('<div class="row start">'+sym('watch')+'<div><h3>智能手表</h3><p>'+(state.watch?'演示设备已连接':'未连接演示设备')+'</p></div></div><div class="actions">'+act(state.watch?'断开演示手表':'连接演示手表','watch')+'</div>')+
-card('<h3>家属查看授权</h3><p>模拟授权后，可在档案切换到家属视图查看共享记录。</p><div class="actions">'+act(state.family?'取消模拟授权':'模拟家属授权','family')+'</div>')+go('返回健康档案','profile','primary full');}
+card('<h3>家属查看授权</h3><p>模拟授权后，可在档案切换到家属视图查看共享记录。</p><div class="actions">'+act(state.family?'取消模拟授权':'模拟家属授权','family')+'</div>')+act('返回健康档案','returnTo','primary full','profile');}
 const views={home,detect,result,ai,summary,doctors:doctorList,consult,pharmacy,order,receipt,community,post,profile,devices};
 const parents={result:'detect',summary:'ai',doctors:'summary',consult:'doctors',pharmacy:'home',order:'pharmacy',receipt:'pharmacy',post:'community',devices:'profile'};
 function render(reset=false){
@@ -170,10 +198,12 @@ function render(reset=false){
  const labels={home:['智呼','AI 呼吸检测'],result:['在线检测结果','吹气检测报告'],ai:['AI 智能分析','检测报告和症状解读'],summary:['AI 问诊总结','就诊资料']};
  const ref=labels[page];
  const brand='<img src="data:image/webp;base64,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" alt="">';
- const back=parents[page]?go(icon('back')+'<span class="sr-only">返回</span>',parents[page],'back'):'';
+ const entry=history.state;
+ const canReturn=page!=='home'&&(!entry?.zhihuTab&&entry?.zhihuFrom||parents[page]);
+ const back=canReturn?act(icon('back')+'<span class="sr-only">返回</span>','returnTo','back'):'';
  const title=ref?'<div class="ref-header '+(['home','result'].includes(page)?'light':'')+'">'+(page==='home'?brand:back)+'<div><b>'+ref[0]+'</b><small>'+ref[1]+'</small></div></div>':'<div class="head">'+back+'<b>'+titles[page]+'</b></div>';
  header.innerHTML=title+badge('演示模式');
- const link=(id,label,img,active)=>'<button type="button" data-to="'+id+'" aria-current="'+active+'">'+(img?icon(img):'')+'<span>'+label+'</span></button>';
+ const link=(id,label,img,active)=>'<button type="button" data-to="'+id+'" data-primary-nav aria-current="'+active+'">'+(img?icon(img):'')+'<span>'+label+'</span></button>';
  document.getElementById('jump').innerHTML=jump.map(id=>link(id,titles[id],'',page===id)).join('');
  document.getElementById('nav').innerHTML=tabs.map(([id,l,n])=>link(id,l,n,root===id)).join('');
  const scroll=screen.scrollTop;screen.innerHTML=views[page]();screen.scrollTop=reset?0:scroll;
@@ -189,6 +219,8 @@ const actions={
  referReport(){state.attached=true;navigate('doctors')},
  sample(){const form=document.getElementById('ai-form');form.elements.symptom.value='咳嗽两天，昨晚开始乏力，想整理症状并咨询医生。';form.elements.symptom.focus()},
  aiView(tab){state.aiView=tab;render()},
+ returnTo,
+ openSymptoms(){navigate('ai',{focus:true})},
  showForm(){screen.querySelector('#ai-form textarea').focus()},
  async shareSummary(){
   const text='智呼 · 演示问诊摘要\n症状：'+(state.symptom||'尚未填写')+'\n'+(state.attached?'已附演示检测报告':'未附加检测报告');
@@ -207,7 +239,7 @@ const actions={
  watch(){state.watch=!state.watch;toast(state.watch?'演示手表已连接':'演示手表已断开');render()},
  family(){state.family=!state.family;if(!state.family)state.member='本人';toast(state.family?'模拟家属授权已开启':'模拟家属授权已取消');render()}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.to)navigate(b.dataset.to);if(b.dataset.action)actions[b.dataset.action](b.dataset.arg)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.to)navigate(b.dataset.to,{tab:b.hasAttribute('data-primary-nav')});if(b.dataset.action)actions[b.dataset.action](b.dataset.arg)});
 document.addEventListener('change',e=>{
  const field=e.target;
  if(field.dataset.change==='method'){state.method=field.value;render()}
@@ -221,7 +253,9 @@ screen.addEventListener('submit',e=>{
  if(form.id==='ai-form'){const symptom=data.get('symptom').trim();if(!symptom){toast('请先填写症状');return}state.symptom=symptom;state.attached=data.has('attach');state.review=true;navigate('summary')}
  if(form.id==='message-form'){const message=data.get('message').trim();if(!message)return;state.messages.push(message);render();screen.querySelector('.compose input').focus()}
  if(form.id==='comment-form'){const comment=data.get('comment').trim();if(!comment)return;state.posts[state.post].comments.push(comment);render();screen.querySelector('.compose input').focus()}
- if(form.id==='order-form'){const s=shops[state.shop],delivery=state.method==='即时配送';const address=delivery?data.get('address').trim():s.address;if(!address){toast('请填写演示收货地址');return}state.order={method:state.method,address,shop:state.shop,total:18+(delivery?s.fee:0)};navigate('receipt')}
+ if(form.id==='order-form'){const s=shops[state.shop],delivery=state.method==='即时配送';const address=delivery?data.get('address').trim():s.address;if(!address){toast('请填写演示收货地址');return}state.order={method:state.method,address,shop:state.shop,total:18+(delivery?s.fee:0)};navigate('receipt',{replace:true})}
 });
-window.addEventListener('hashchange',()=>render(true));render(true);
+window.addEventListener('hashchange',renderLocation);
+window.addEventListener('popstate',renderLocation);
+renderLocation();
 </script></body></html>
